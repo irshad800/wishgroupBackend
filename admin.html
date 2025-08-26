@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wish Group Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #fca311;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --sidebar-width: 250px;
+            --header-height: 70px;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Login Page Styling */
+        #loginSection {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fb 0%, #c3cfe2 100%);
+        }
+
+        .login-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .logo {
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #e20c72;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #3ab7d8;
+        }
+
+        /* Main Layout */
+        #mainContent {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--header-height);
+            background: white;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 100;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--dark);
+            color: white;
+            padding-top: var(--header-height);
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 101;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left: 4px solid var(--primary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: calc(var(--header-height) + 1.5rem) 2rem 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .d-none {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -var(--sidebar-width);
+            }
+            
+            .header, .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .header {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Reply Form */
+        .reply-form {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <section id="loginSection">
+        <div class="login-container fade-in">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+            </div>
+            <h1>Wish Group Admin</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-block">Login</button>
+            </form>
+            <p id="loginError" class="text-danger" style="margin-top: 1rem;"></p>
+        </div>
+    </section>
+
+    <!-- Main Content (hidden until login) -->
+    <div id="mainContent">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header text-center" style="padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <h2 style="color: white;"><i class="fas fa-gem"></i> Wish Group</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#subscribers" class="active"><i class="fas fa-users"></i> Subscribers</a></li>
+                <li><a href="#enquiries"><i class="fas fa-question-circle"></i> Enquiries</a></li>
+                <li><a href="#jobs"><i class="fas fa-briefcase"></i> Job Postings</a></li>
+                <li><a href="#applications"><i class="fas fa-file-alt"></i> Applications</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h2>Admin Dashboard</h2>
+            <div>
+                <span id="currentDate" style="margin-right: 1rem;"></span>
+                <button onclick="logout()" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Subscriber List -->
+            <section id="subscribers" class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-users"></i> Subscribers</h2>
+                    <span class="badge badge-success" id="subscriberCount">0 subscribers</span>
+                </div>
+                <div class="table-responsive">
+                    <table id="subscriberTable">
+                        <thead>
+                            <tr><th>Email</th><th>Subscribed At</th><th>Status</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Enquiries -->
+            <section id="enquiries" class="section d-none">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-question-circle"></i> Enquiries</h2>
+                    <span class="badge badge-success" id="enquiryCount">0 enquiries</span>
+                </div>
+                <div class="table-responsive">
+                    <table id="enquiryTable">
+                        <thead>
+                            <tr><th>Name</th><th>Email</th><th>Subject</th><th>Phone</th><th>Message</th><th>Created At</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Job Postings -->
+            <section id="jobs" class="section d-none">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-briefcase"></i> Job Postings</h2>
+                    <button class="btn" onclick="document.getElementById('jobForm').classList.toggle('d-none')">
+                        <i class="fas fa-plus"></i> New Job
+                    </button>
+                </div>
+                
+                <form id="jobForm" class="card d-none">
+                    <div class="card-header">Create New Job Posting</div>
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" class="form-control" placeholder="Enter job title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description</label>
+                        <textarea id="jobDescription" class="form-control" placeholder="Enter job description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobLocation">Location</label>
+                        <input type="text" id="jobLocation" class="form-control" placeholder="Enter job location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobSalary">Salary</label>
+                        <input type="text" id="jobSalary" class="form-control" placeholder="Enter salary information">
+                    </div>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-paper-plane"></i> Post Job</button>
+                </form>
+                
+                <div class="table-responsive">
+                    <table id="jobTable">
+                        <thead>
+                            <tr><th>Title</th><th>Location</th><th>Salary</th><th>Created At</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Applications -->
+            <section id="applications" class="section d-none">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-file-alt"></i> Applications</h2>
+                </div>
+                <div class="card">
+                    <div class="card-header">Select a job to view applications</div>
+                    <p>Click "View Applications" on any job posting to see applications here.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:4000/api'; // Adjust if server is on different port/host
+        
+        // Set current date in header
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    
+                    // Update active link
+                    document.querySelectorAll('.sidebar-menu a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show/hide sections
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.add('d-none');
+                    });
+                    document.getElementById(targetId).classList.remove('d-none');
+                }
+            });
+        });
+
+        // Check if logged in
+        async function checkAuth() {
+            const token = document.cookie.split('; ').find(row => row.startsWith('token='))?.split('=')[1];
+            if (token) {
+                try {
+                    const res = await fetch(`${API_BASE}/auth/verify`, {
+                        headers: { 'Authorization': `Bearer ${token}` },
+                    });
+                    if (res.ok) {
+                        document.getElementById('loginSection').style.display = 'none';
+                        document.getElementById('mainContent').style.display = 'block';
+                        setCurrentDate();
+                        loadSubscribers();
+                        loadEnquiries();
+                        loadJobs();
+                    }
+                } catch (err) {
+                    console.error('Auth check failed:', err);
+                }
+            }
+        }
+
+        // Login
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include',
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    document.getElementById('loginError').textContent = '';
+                    setCurrentDate();
+                    loadSubscribers();
+                    loadEnquiries();
+                    loadJobs();
+                } else {
+                    document.getElementById('loginError').textContent = data.error || 'Login failed';
+                }
+            } catch (err) {
+                document.getElementById('loginError').textContent = 'Error logging in';
+                console.error('Login error:', err);
+            }
+        };
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/auth/logout`, {
+                    method: 'POST',
+                    credentials: 'include',
+                });
+                document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                document.getElementById('mainContent').style.display = 'none';
+                document.getElementById('loginSection').style.display = 'block';
+            } catch (err) {
+                console.error('Logout error:', err);
+            }
+        }
+
+        // Fetch with auth
+        async function fetchWithAuth(url, options = {}) {
+            const token = document.cookie.split('; ').find(row => row.startsWith('token='))?.split('=')[1];
+            options.headers = { ...options.headers, 'Authorization': `Bearer ${token}` };
+            options.credentials = 'include';
+            const res = await fetch(url, options);
+            if (res.status === 401) {
+                logout();
+                alert('Session expired. Please log in again.');
+            }
+            return res;
+        }
+
+        // Fetch and display subscribers
+        async function loadSubscribers() {
+            try {
+                const res = await fetchWithAuth(`${API_BASE}/subscribe`);
+                const data = await res.json();
+                const tbody = document.querySelector('#subscriberTable tbody');
+                tbody.innerHTML = '';
+                data.subscribers.forEach(sub => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${sub.email}</td>
+                        <td>${new Date(sub.subscribedAt).toLocaleString()}</td>
+                        <td><span class="badge badge-success">Subscribed</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                document.getElementById('subscriberCount').textContent = `${data.subscribers.length} subscribers`;
+            } catch (err) {
+                console.error('Error loading subscribers:', err);
+            }
+        }
+
+        // Fetch and display enquiries
+        async function loadEnquiries() {
+            try {
+                const res = await fetchWithAuth(`${API_BASE}/enquiries`);
+                const enquiries = await res.json();
+                const tbody = document.querySelector('#enquiryTable tbody');
+                tbody.innerHTML = '';
+                enquiries.forEach(enq => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${enq.name}</td>
+                        <td>${enq.email}</td>
+                        <td>${enq.subject}</td>
+                        <td>${enq.phoneNumber || 'N/A'}</td>
+                        <td>${enq.message.length > 50 ? enq.message.substring(0, 50) + '...' : enq.message}</td>
+                        <td>${new Date(enq.createdAt).toLocaleString()}</td>
+                        <td>
+                            <button class="btn" onclick="showReplyForm('${enq.email}', '${enq._id}')">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                document.getElementById('enquiryCount').textContent = `${enquiries.length} enquiries`;
+            } catch (err) {
+                console.error('Error loading enquiries:', err);
+            }
+        }
+
+        // Show reply form
+        function showReplyForm(email, enquiryId) {
+            // Remove any existing reply forms
+            document.querySelectorAll('.reply-form').forEach(form => form.remove());
+            
+            const form = document.createElement('div');
+            form.className = 'reply-form';
+            form.innerHTML = `
+                <h3>Reply to ${email}</h3>
+                <form>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="Enter subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" class="form-control" placeholder="Enter your reply message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-paper-plane"></i> Send Reply</button>
+                    <button type="button" class="btn" onclick="this.parentElement.remove()">Cancel</button>
+                </form>
+            `;
+            form.querySelector('form').onsubmit = async (e) => {
+                e.preventDefault();
+                const subject = form.querySelector('[name="subject"]').value;
+                const message = form.querySelector('[name="message"]').value;
+                try {
+                    const res = await fetchWithAuth(`${API_BASE}/enquiries/reply`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ to: email, subject, message }),
+                    });
+                    if (res.ok) {
+                        alert('Reply sent!');
+                        form.remove();
+                    } else {
+                        alert('Error sending reply');
+                    }
+                } catch (err) {
+                    console.error('Error sending reply:', err);
+                }
+            };
+            document.getElementById('enquiries').appendChild(form);
+        }
+
+        // Post new job
+        document.getElementById('jobForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('jobTitle').value;
+            const description = document.getElementById('jobDescription').value;
+            const location = document.getElementById('jobLocation').value;
+            const salary = document.getElementById('jobSalary').value;
+            try {
+                const res = await fetchWithAuth(`${API_BASE}/jobs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, description, location, salary }),
+                });
+                if (res.ok) {
+                    loadJobs();
+                    e.target.reset();
+                    e.target.classList.add('d-none');
+                    alert('Job posted successfully!');
+                } else {
+                    alert('Error posting job');
+                }
+            } catch (err) {
+                console.error('Error posting job:', err);
+            }
+        };
+
+        // Fetch and display jobs
+        async function loadJobs() {
+            try {
+                const res = await fetchWithAuth(`${API_BASE}/jobs`);
+                const jobs = await res.json();
+                const tbody = document.querySelector('#jobTable tbody');
+                tbody.innerHTML = '';
+                jobs.forEach(job => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${job.title}</td>
+                        <td>${job.location}</td>
+                        <td>${job.salary || 'N/A'}</td>
+                        <td>${new Date(job.createdAt).toLocaleString()}</td>
+                        <td>
+                            <button class="btn" onclick="loadApplications('${job._id}')">
+                                <i class="fas fa-eye"></i> View Applications
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                console.error('Error loading jobs:', err);
+            }
+        }
+
+        // Load applications for a job
+        async function loadApplications(jobId) {
+            try {
+                const res = await fetchWithAuth(`${API_BASE}/applications/job/${jobId}`);
+                const apps = await res.json();
+                const section = document.getElementById('applications');
+                section.innerHTML = `
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-file-alt"></i> Applications</h2>
+                        <button class="btn" onclick="document.getElementById('applications').innerHTML = ''; document.querySelector('[href=\"#applications\"]').click()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                `;
+                
+                if (apps.length === 0) {
+                    section.innerHTML += `<div class="card"><p>No applications found for this job.</p></div>`;
+                    return;
+                }
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<div class="card-header">${apps.length} Application(s)</div>`;
+                
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Cover Letter</th>
+                            <th>Resume</th>
+                            <th>Applied At</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+                const tbody = table.querySelector('tbody');
+                apps.forEach(app => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${app.applicantName}</td>
+                        <td>${app.applicantEmail}</td>
+                        <td>${app.coverLetter ? (app.coverLetter.length > 50 ? app.coverLetter.substring(0, 50) + '...' : app.coverLetter) : 'N/A'}</td>
+                        <td><a href="${app.resumeUrl}" target="_blank" class="btn"><i class="fas fa-download"></i> Download</a></td>
+                        <td>${new Date(app.appliedAt).toLocaleString()}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                card.appendChild(table);
+                section.appendChild(card);
+                
+                // Navigate to applications section
+                document.querySelectorAll('.sidebar-menu a').forEach(l => l.classList.remove('active'));
+                document.querySelector('[href="#applications"]').classList.add('active');
+                document.querySelectorAll('.section').forEach(s => s.classList.add('d-none'));
+                section.classList.remove('d-none');
+            } catch (err) {
+                console.error('Error loading applications:', err);
+            }
+        }
+
+        // Load on page load
+        window.onload = function() {
+            checkAuth();
+            setCurrentDate();
+        };
+    </script>
+</body>
+</html>
