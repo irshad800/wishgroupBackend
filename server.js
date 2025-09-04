@@ -18,8 +18,8 @@ const CONFIG = {
   EMAIL_USER: 'verification@wishgroup.ae',
   EMAIL_PASS: 'kSTokxVeII8i',
   EMAIL_RECIPIENT: 'verification@wishgroup.ae',
-  ALLOWED_ORIGINS: 'https://wishgroup.ae,https://www.wishgroup.ae,http://127.0.0.1:5502,http://localhost:3000,http://127.0.0.1:5500',
-  JWT_SECRET: 'your_jwt_secret_key_here', // Replace with a secure secret in production
+  ALLOWED_ORIGINS: 'https://wishgroup.ae,https://www.wishgroup.ae,http://127.0.0.1:5502,http://localhost:3000,http://127.0.0.1:5500,http://wishgroup.ae', // Added http://wishgroup.ae
+  JWT_SECRET: 'your_jwt_secret_key_here',
 };
 
 // 2) Basic sanity logs (remove in production if noisy)
